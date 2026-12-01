@@ -104,6 +104,11 @@ xfidopen(Xfid *x)
 	q = FILE(x->f->qid);
 	if(w){
 		winlock(w, 'E');
+		if(w->vt != nil && q == QWevent){
+			winunlock(w);
+			respond(x, &fc, Eperm);
+			return;
+		}
 		switch(q){
 		case QWaddr:
 			if(w->nopen[q]++ == 0){
@@ -467,9 +472,29 @@ xfidwrite(Xfid *x)
 			respond(x, &fc, Edel);
 			return;
 		}
+		if(w->vt != nil && (qid == QWbody || qid == QWdata
+		|| qid == QWwrsel || qid == QWeditout)){
+			winunlock(w);
+			respond(x, &fc, "vt has no editable body");
+			return;
+		}
 	}
 	x->fcall.data[x->fcall.count] = 0;
 	switch(qid){
+	case Qvt:
+		if(x->fcall.offset != 0)
+			respond(x, &fc, "vt launch requires one write at offset zero");
+		else if(vtlaunch(x->fcall.data, x->fcall.count) < 0){
+			char e[ERRMAX];
+
+			rerrstr(e, sizeof e);
+			respond(x, &fc, e);
+		}else{
+			fc.count = x->fcall.count;
+			respond(x, &fc, nil);
+		}
+		break;
+
 	case Qcons:
 		w = errorwin(x->f->mntdir, 'X');
 		t=&w->body;

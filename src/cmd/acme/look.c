@@ -771,6 +771,8 @@ lookfile(Rune *s, int n)
 		c = row.col[j];
 		for(i=0; i<c->nw; i++){
 			w = c->w[i];
+			if(w->vt != nil)
+				continue;
 			t = &w->body;
 			k = t->file->nname;
 			if(k>1 && t->file->name[k-1] == '/')

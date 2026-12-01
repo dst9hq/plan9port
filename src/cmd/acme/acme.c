@@ -312,6 +312,7 @@ readfile(Column *c, char *s)
 
 char *ignotes[] = {
 	"sys: write on closed pipe",
+	"sys: child",
 	"sys: ttin",
 	"sys: ttou",
 	"sys: tstp",
@@ -603,6 +604,13 @@ mousethread(void *v)
 			else if(m.buttons == 4)
 				but = 3;
 			barttext = t;
+			if(t->what == Body && w->vt != nil){
+				if(but == 1){
+					activewin = w;
+					activecol = t->col;
+				}
+				goto Continue;
+			}
 			if(t->what==Body && ptinrect(m.xy, t->scrollr)){
 				if(but){
 					if(swapscrollbuttons){

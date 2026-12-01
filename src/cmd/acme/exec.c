@@ -567,7 +567,9 @@ zeroxx(Text *et, Text *t, Text *_1, int _2, int _3, Rune *_4, int _5)
 	if(t==nil || t->w==nil)
 		return;
 	t = &t->w->body;
-	if(t->w->isdir)
+	if(t->w->vt != nil)
+		warning(nil, "vt: cannot Zerox a terminal\n");
+	else if(t->w->isdir)
 		warning(nil, "%.*S is a directory; Zerox illegal\n", t->file->nname, t->file->name);
 	else{
 		nw = coladd(t->w->col, nil, t->w, -1);
@@ -609,6 +611,8 @@ get(Text *et, Text *t, Text *argt, int flag1, int _0, Rune *arg, int narg)
 	if(!et->w->isdir && (et->w->body.file->b.nc>0 && !winclean(et->w, TRUE)))
 		return;
 	w = et->w;
+	if(w->vt != nil)
+		return;
 	t = &w->body;
 	name = getname(t, argt, arg, narg, FALSE);
 	if(name == nil){
@@ -911,7 +915,7 @@ put(Text *et, Text *_0, Text *argt, int _1, int _2, Rune *arg, int narg)
 	USED(_1);
 	USED(_2);
 
-	if(et==nil || et->w==nil || et->w->isdir)
+	if(et==nil || et->w==nil || et->w->isdir || et->w->vt!=nil)
 		return;
 	w = et->w;
 	f = w->body.file;
@@ -1033,6 +1037,10 @@ paste(Text *et, Text *t, Text *_0, int selectall, int tobody, Rune *_1, int _2)
 	/* if(tobody), use body of executing window  (Paste or Send command) */
 	if(tobody && et!=nil && et->w!=nil){
 		t = &et->w->body;
+		if(t->w->vt != nil){
+			vtpaste(t->w);
+			return;
+		}
 		filemark(t->file);	/* seq has been incremented by execute */
 	}
 	if(t == nil)
@@ -1114,6 +1122,8 @@ sendx(Text *et, Text *t, Text *_0, int _1, int _2, Rune *_3, int _4)
 	USED(_4);
 
 	if(et->w==nil)
+		return;
+	if(et->w->vt != nil)
 		return;
 	t = &et->w->body;
 	if(t->q0 != t->q1)
@@ -1282,7 +1292,7 @@ fontx(Text *et, Text *t, Text *argt, int _0, int _1, Rune *arg, int narg)
 	USED(_0);
 	USED(_1);
 
-	if(et==nil || et->w==nil)
+	if(et==nil || et->w==nil || et->w->vt!=nil)
 		return;
 	t = &et->w->body;
 	flag = nil;

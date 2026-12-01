@@ -1271,6 +1271,8 @@ textsetselect(Text *t, uint q0, uint q1)
 	/* t->fr.p0 and t->fr.p1 are always right; t->q0 and t->q1 may be off */
 	t->q0 = q0;
 	t->q1 = q1;
+	if(t->what == Body && t->w->vt != nil)
+		return;
 	/* compute desired p0,p1 from q0,q1 */
 	p0 = q0-t->org;
 	p1 = q1-t->org;

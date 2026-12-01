@@ -153,7 +153,7 @@ editcmd(Text *ct, Rune *r, uint n)
 {
 	char *err;
 
-	if(n == 0)
+	if(n == 0 || (ct->w != nil && ct->w->vt != nil))
 		return;
 	if(2*n > RBUFSIZE){
 		warning(nil, "string too long\n");

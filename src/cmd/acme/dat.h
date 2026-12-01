@@ -22,6 +22,7 @@ enum
 	QWwrsel,
 	QWtag,
 	QWxdata,
+	Qvt,
 	QMAX
 };
 
@@ -54,6 +55,7 @@ typedef	struct	Runestr Runestr;
 typedef	struct	Text Text;
 typedef	struct	Timer Timer;
 typedef	struct	Window Window;
+typedef	struct	Vt Vt;
 typedef	struct	Xfid Xfid;
 
 struct Runestr
@@ -235,6 +237,7 @@ struct Window
 	Ref	ref;
 	Text		tag;
 	Text		body;
+	Vt		*vt;
 	Rectangle	r;
 	uchar	isdir;
 	uchar	isscratch;

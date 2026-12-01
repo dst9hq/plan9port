@@ -114,7 +114,10 @@ coladd(Column *c, Window *w, Window *clone, int y)
 		draw(screen, r, textcols[BACK], nil, ZP);
 		r1 = r;
 		y = min(y, ymax-(v->tag.fr.font->height*v->taglines+v->body.fr.font->height+Border+1));
-		r1.max.y = min(y, v->body.fr.r.min.y+v->body.fr.nlines*v->body.fr.font->height);
+		if(v->vt != nil)
+			r1.max.y = y;
+		else
+			r1.max.y = min(y, v->body.fr.r.min.y+v->body.fr.nlines*v->body.fr.font->height);
 		r1.min.y = winresize(v, r1, FALSE, FALSE);
 		r1.max.y = r1.min.y+Border;
 		draw(screen, r1, tagcols[BORD], nil, ZP);
@@ -218,6 +221,12 @@ colcloseall(Column *c)
 	textclose(&c->tag);
 	for(i=0; i<c->nw; i++){
 		w = c->w[i];
+		if(w->vt != nil){
+			w->tag.col = nil;
+			w->body.col = nil;
+			w->col = nil;
+			windelete(w);
+		}
 		winclose(w);
 	}
 	c->nw = 0;

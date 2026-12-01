@@ -2,6 +2,11 @@
 
 TARG=acme
 DIRS=mail
+LIBVTERMDIR=libvterm
+VTERMUNITS=encoding keyboard mouse parser pen screen state unicode vterm
+VTERMCORE=${VTERMUNITS:%=vterm-%.$O}
+VTERMOBJS=`if [ "$SYSNAME" = Linux ]; then echo vtpty.$O vtrender.$O $VTERMCORE; fi`
+VTERMHEADERS=$LIBVTERMDIR/include/vterm.h $LIBVTERMDIR/include/vterm_keycodes.h
 
 OFILES=\
 	acme.$O\
@@ -23,9 +28,11 @@ OFILES=\
 	text.$O\
 	time.$O\
 	util.$O\
+	vt.$O\
 	wind.$O\
 	xfid.$O\
 	dat.$O\
+	$VTERMOBJS
 
 HFILES=dat.h\
 	edit.h\
@@ -35,6 +42,17 @@ HFILES=dat.h\
 <$PLAN9/src/mkdirs
 
 edit.$O ecmd.$O elog.$O:	edit.h
+fsys.$O vt.$O:	vtlaunch.h
+vt.$O vtpty.$O:	vtpty.h
+vt.$O vtrender.$O:	vtrender.h
+vtrender.$O:	$VTERMHEADERS
+
+vterm-%.$O:	$LIBVTERMDIR/src/%.c $VTERMHEADERS $LIBVTERMDIR/src/vterm_internal.h \
+		$LIBVTERMDIR/src/rect.h $LIBVTERMDIR/src/utf8.h
+	$CC $CFLAGS -I$LIBVTERMDIR/include -o $target $LIBVTERMDIR/src/$stem.c
+
+vterm-encoding.$O:	$LIBVTERMDIR/src/encoding/DECdrawing.inc $LIBVTERMDIR/src/encoding/uk.inc
+vterm-unicode.$O:	$LIBVTERMDIR/src/fullwidth.inc
 
 likeplan9:V:
 	mkdir -p likeplan9

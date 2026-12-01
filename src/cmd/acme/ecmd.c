@@ -951,6 +951,8 @@ alllooper(Window *w, void *v)
 
 	lp = v;
 	cp = lp->cp;
+	if(w->vt != nil)
+		return;
 /*	if(w->isscratch || w->isdir) */
 /*		return; */
 	t = &w->body;

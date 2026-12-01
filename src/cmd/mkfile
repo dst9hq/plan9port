@@ -13,6 +13,8 @@ dir-all dir-install: $PLAN9/bin/yacc $PLAN9/bin/lex
 
 bc.tab.c units.tab.c: $PLAN9/bin/yacc
 
+vt.$O:	acme/vtlaunch.h
+
 %.tab.h %.tab.c: %.y
 	$YACC $YFLAGS -s $stem $stem.y
 

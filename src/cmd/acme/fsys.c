@@ -11,6 +11,7 @@
 #include <libsec.h>
 #include "dat.h"
 #include "fns.h"
+#include "vtlaunch.h"
 
 static	int	sfd;
 
@@ -74,6 +75,7 @@ Dirtab dirtab[]=
 	{ "label",		QTFILE,	Qlabel,	0600 },
 	{ "log",		QTFILE,	Qlog,	0400 },
 	{ "new",		QTDIR,	Qnew,	0500|DMDIR },
+	{ VtLaunchFile,		QTFILE,	Qvt,	0200 },
 	{ nil, }
 };
 

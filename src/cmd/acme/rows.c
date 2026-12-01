@@ -271,15 +271,19 @@ rowtype(Row *row, Rune r, Point p)
 	Window *w;
 	Text *t;
 
-	if(r == 0)
-		r = Runeerror;
-
 	clearmouse();
 	qlock(&row->lk);
 	if(bartflag)
 		t = barttext;
 	else
 		t = rowwhich(row, p);
+	if(t != nil && t->what == Body && t->w->vt != nil){
+		vtkey(t->w, r);
+		qunlock(&row->lk);
+		return t;
+	}
+	if(r == 0)
+		r = Runeerror;
 	if(t!=nil && !(t->what==Tag && ptinrect(p, t->scrollr))){
 		w = t->w;
 		if(w == nil)
@@ -361,6 +365,8 @@ rowdump1(Row *row, Biobuf *b)
 		c = row->col[i];
 		for(j=0; j<c->nw; j++){
 			w = c->w[j];
+			if(w->vt != nil)
+				continue;
 			wincommit(w, &w->tag);
 			t = &w->body;
 			/* windows owned by others get special treatment */

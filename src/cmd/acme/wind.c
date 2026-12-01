@@ -246,8 +246,12 @@ winresize(Window *w, Rectangle r, int safe, int keepextra)
 		w->r.max.y = y;
 		textscrdraw(&w->body);
 		w->body.all.min.y = oy;
+		if(w->vt != nil)
+			vtresize(w);
 	}
 	w->maxlines = min(w->body.fr.nlines, max(w->maxlines, w->body.fr.maxlines));
+	if(w->vt != nil)
+		w->maxlines = w->body.fr.maxlines;
 	return w->r.max.y;
 }
 
@@ -340,6 +344,7 @@ windelete(Window *w)
 {
 	Xfid *x;
 
+	vtclose(w);
 	x = w->eventx;
 	if(x){
 		w->nevents = 0;
@@ -386,7 +391,7 @@ winsetname(Window *w, Rune *name, int n)
 	t = &w->body;
 	if(runeeq(t->file->name, t->file->nname, name, n) == TRUE)
 		return;
-	w->isscratch = FALSE;
+	w->isscratch = w->vt != nil;
 	if(n>=6 && runeeq(Lslashguide, 6, name+(n-6), 6))
 		w->isscratch = TRUE;
 	else if(n>=7 && runeeq(Lpluserrors, 7, name+(n-7), 7))
@@ -481,6 +486,7 @@ winsettag1(Window *w)
 	static Rune Lget[] = { ' ', 'G', 'e', 't', 0 };
 	static Rune Lput[] = { ' ', 'P', 'u', 't', 0 };
 	static Rune Llook[] = { ' ', 'L', 'o', 'o', 'k', ' ', 0 };
+	static Rune Lpaste[] = { ' ', 'P', 'a', 's', 't', 'e', 0 };
 	static Rune Lpipe[] = { ' ', '|', 0 };
 
 	/* there are races that get us here with stuff in the tag cache, so we take extra care to sync it */
@@ -504,6 +510,10 @@ winsettag1(Window *w)
 	i += w->body.file->nname;
 	runemove(new+i, Ldelsnarf, 10);
 	i += 10;
+	if(w->vt != nil){
+		runemove(new+i, Lpaste, 6);
+		i += 6;
+	}
 	if(w->filemenu){
 		if(w->body.needundo || w->body.file->delta.nc>0 || w->body.ncache){
 			runemove(new+i, Lundo, 5);
@@ -530,7 +540,7 @@ winsettag1(Window *w)
 		k = r-old+1;
 	else{
 		k = w->tag.file->b.nc;
-		if(w->body.file->seq == 0){
+		if(w->body.file->seq == 0 && w->vt == nil){
 			runemove(new+i, Llook, 6);
 			i += 6;
 		}

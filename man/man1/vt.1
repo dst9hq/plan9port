@@ -1,0 +1,62 @@
+.TH VT 1
+.SH NAME
+vt \- interactive terminal window in Acme
+.SH SYNOPSIS
+.B vt
+[
+.B \-\-
+]
+[
+.I command
+.RI [ argument " ...]"
+]
+.SH DESCRIPTION
+.I Vt
+opens a terminal window inside the running
+.MR acme 1
+in the current Plan 9 namespace.
+It can be run from an Acme tag or from a shell.
+The terminal runs
+.I command
+with the given arguments in the caller's working directory.
+With no command, it starts an interactive shell from Acme's
+.B $SHELL
+variable, or
+.MR rc 1
+if that variable is unset or empty.
+.I Vt
+returns after launching the session.
+.PP
+The child runs on a Unix pseudo-terminal with
+.BR TERM=xterm .
+The body shows a fixed-width terminal grid and passes keystrokes through to the
+session.
+Resizing the Acme body updates the terminal dimensions.
+The
+.B Paste
+command in the terminal tag sends the Acme snarf buffer to the session.
+.PP
+The final screen stays visible after the child exits.
+Executing
+.B Del
+closes the window and hangs up a running session.
+Acme's
+.B Dump
+command skips terminal windows.
+.SH EXAMPLES
+Execute from an Acme tag or a shell:
+.EX
+vt
+vt less README
+.EE
+.SH SOURCE
+.B \*9/src/cmd/vt.c
+.br
+.B \*9/src/cmd/acme
+.SH SEE ALSO
+.MR acme 1 ,
+.MR 9term 1
+.SH BUGS
+.I Vt
+is supported on Linux.
+The terminal grid has no scrollback or mouse text selection.
