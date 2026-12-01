@@ -1,0 +1,43 @@
+#!/bin/sh
+set -eu
+
+if [ -z "${PLAN9:-}" ]; then
+    PLAN9=$(CDPATH= cd -P "$(dirname "$0")/.." && pwd -P)
+fi
+PATH="$PLAN9/bin:$PATH"
+export PLAN9 PATH
+
+if [ ! -x "$PLAN9/bin/acme-lsp" ]; then
+    echo 'Lsp: install acme-lsp with make -C "$PLAN9/extensions/acme-lsp" install' >&2
+    exit 1
+fi
+
+# Explicit arguments or an explicit config select upstream behavior.
+if [ "$#" -gt 0 ] || [ -n "${ACME_LSP_CONFIG:-}" ]; then
+    exec "$PLAN9/bin/acme-lsp" "$@"
+fi
+
+# Use only servers already available on PATH.
+if command -v clangd >/dev/null 2>&1; then
+    set -- "$@" -server '\.c$@c,\.h$@c,\.(cc|cpp|cxx|hpp|hh|hxx)$@cpp:clangd'
+fi
+if command -v gopls >/dev/null 2>&1; then
+    set -- "$@" -server '(^|/)go\.mod$@go.mod,(^|/)go\.sum$@go.sum,\.go$@go:gopls serve'
+fi
+if command -v ocamllsp >/dev/null 2>&1; then
+    set -- "$@" -server '\.ml$@ocaml,\.mli$@ocaml.interface:ocamllsp'
+fi
+if command -v pylsp >/dev/null 2>&1; then
+    set -- "$@" -server '\.py$@python:pylsp'
+fi
+if [ "$#" -eq 0 ]; then
+    echo 'Lsp: no supported language server found on PATH; configure acme-lsp or supply -server' >&2
+    exit 1
+fi
+
+root=$(git rev-parse --show-toplevel 2>/dev/null) || root=$(pwd -P)
+# Upstream uses a colon-separated workspace list.
+case "$root" in
+    *:*) echo 'Lsp: workspace path contains a colon; use a TOML configuration instead' >&2; exit 1 ;;
+esac
+exec "$PLAN9/bin/acme-lsp" -workspaces "$root" "$@"
