@@ -729,6 +729,25 @@ texttype(Text *t, Rune r)
 	nr = 1;
 	rp = &r;
 	switch(r){
+	case 0x0E:	/* ^N: language-server completion */
+		if(t->what != Body || t->w == nil || t->w->isdir ||
+		   t->file->nname == 0 || t->q0 != t->q1)
+			return;
+		{
+			Runestr dir;
+
+			typecommit(t);
+			dir = dirname(t, nil, 0);
+			if(dir.nr == 1 && dir.r[0] == '.'){
+				free(dir.r);
+				dir.r = nil;
+				dir.nr = 0;
+			}
+			incref(&t->w->ref);
+			run(t->w, estrdup("L comp -e"), dir.r, dir.nr,
+				TRUE, nil, nil, FALSE);
+		}
+		return;
 	case Kleft:
 		typecommit(t);
 		if(t->q0 > 0)

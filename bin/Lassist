@@ -1,0 +1,17 @@
+#!/bin/sh
+set -eu
+
+if [ -z "${PLAN9:-}" ]; then
+    PLAN9=$(CDPATH= cd -P "$(dirname "$0")/.." && pwd -P)
+fi
+if [ ! -x "$PLAN9/bin/L" ]; then
+    echo 'Lassist: install Patch 002/003 language-server tools first' >&2
+    exit 1
+fi
+if [ "$#" -ne 0 ]; then
+    echo 'usage: Lassist' >&2
+    exit 2
+fi
+# Follow acmefocused rather than pinning the window that launched us.
+unset winid acmeaddr
+exec "$PLAN9/bin/L" assist comp
