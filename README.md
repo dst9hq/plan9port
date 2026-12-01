@@ -1,5 +1,5 @@
 This is a personal fork of plan9port from user space. It currently
-has four patches applied, and the patches are maintained at:
+has five patches applied, and the patches are maintained at:
 https://github.com/ealvar3z/p9p-patches.
 
 Installation
