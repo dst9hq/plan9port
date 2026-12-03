@@ -1,4 +1,4 @@
-#!/home/eax/plan9/bin/rc
+#!/Users/eax/repos/plan9port/bin/rc
 
 if (~ $#* 0)
 	echo usage: unspambox mailfs/mbox && exit "usage"

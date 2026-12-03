@@ -1,4 +1,4 @@
-#!/home/eax/plan9/bin/rc
+#!/Users/eax/repos/plan9port/bin/rc
 # joyless reimplementation of soelim
 # the $0 recursion is a bit ugly
 

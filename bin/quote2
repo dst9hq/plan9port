@@ -1,4 +1,4 @@
-#!/home/eax/plan9/bin/rc
+#!/Users/eax/repos/plan9port/bin/rc
 
 cmd = `{quote1 $* | tail -1}
 if (~ $#cmd 0) {

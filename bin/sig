@@ -1,4 +1,4 @@
-#!/home/eax/plan9/bin/rc
+#!/Users/eax/repos/plan9port/bin/rc
 # Usage: sig key ...
 #	prints out function signatures by grepping the manual
 

@@ -1,4 +1,4 @@
-#!/home/eax/plan9/bin/rc
+#!/Users/eax/repos/plan9port/bin/rc
 if (~ $DEBUG 1) flag x +
 # convert troff output to PostScript
 PATCH='%%Patch from lp'

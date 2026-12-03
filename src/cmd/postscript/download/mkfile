@@ -1,6 +1,5 @@
 <$PLAN9/src/mkhdr
 
-<../config
 TARG=psdownload
 
 OFILES=download.$O
@@ -14,7 +13,6 @@ HFILES=download.h\
 	$COMMONDIR/ext.h\
 
 LIB=$COMMONDIR/libcom.a
-BIN=$POSTBIN
 
 <$PLAN9/src/mkone
 CFLAGS=-Dplan9 -I$COMMONDIR

@@ -1,7 +1,5 @@
 <$PLAN9/src/mkhdr
 
-<../config
-
 COMMONDIR=../common
 
 SHORTLIB=bio 9
@@ -25,8 +23,6 @@ HFILES=tr2post.h\
 	$COMMONDIR/comments.h\
 	$COMMONDIR/path.h\
 	$COMMONDIR/ext.h\
-
-BIN=$POSTBIN
 
 LIB=../common/libcom.a
 

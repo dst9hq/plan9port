@@ -1,4 +1,4 @@
-#!/home/eax/plan9/bin/rc
+#!/Users/eax/repos/plan9port/bin/rc
 
 echo '<pre>'
 echo '<a href="/plan9port">Plan 9 from User Space</a> '$2

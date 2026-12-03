@@ -1,4 +1,4 @@
-#!/home/eax/plan9/bin/rc
+#!/Users/eax/repos/plan9port/bin/rc
 if (! ~ $DEBUG '') { flag x + }
 if (test -e /net/tcp/clone) {
 	dialstring=`{ndb/query sys $1 dom}

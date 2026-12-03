@@ -193,10 +193,10 @@ if $doinstall; then
 			echo "* Installation failed: $PLAN9/bin/sam does not exist."
 			exit 1
 		fi
-		echo "* NOT renaming hard-coded /usr/local/plan9 paths."
+		echo "* NOT updating hard-coded Plan 9 paths."
 		echo "* NOT building web manual."
 	else
-		echo "* Renaming hard-coded /usr/local/plan9 paths..."
+		echo "* Updating hard-coded Plan 9 paths..."
 		cd $PLAN9
 		sh lib/moveplan9.sh
 		echo "* Building web manual..."

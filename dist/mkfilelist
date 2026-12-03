@@ -1,4 +1,4 @@
-#!/home/eax/plan9/bin/rc
+#!/Users/eax/repos/plan9port/bin/rc
 
 @{cd $PLAN9; find . -type f -print; find . -type d -print | sed 's;$;/;'} | 
 	sort | sed 's;^./;;' | grep . |

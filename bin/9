@@ -1,6 +1,6 @@
 #!/bin/sh
 
-PLAN9=${PLAN9:-/home/eax/plan9}
+PLAN9=${PLAN9:-/Users/eax/repos/plan9port}
 export PLAN9
 
 case "$PATH" in

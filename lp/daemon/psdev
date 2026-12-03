@@ -1,4 +1,4 @@
-#!/home/eax/plan9/bin/rc
+#!/Users/eax/repos/plan9port/bin/rc
 
 fn local {
 	psdownload -f -H$PLAN9/postscript/font -mfontmap -plw+ \

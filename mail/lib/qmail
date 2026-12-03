@@ -1,4 +1,4 @@
-#!/home/eax/plan9/bin/rc
+#!/Users/eax/repos/plan9port/bin/rc
 # qmail sender machine user...
 rfork s
 upas/vf | upas/qer $PLAN9/mail/queue smtp $* || exit 'qer failed'

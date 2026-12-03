@@ -1,10 +1,10 @@
-#!/home/eax/plan9/bin/rc
+#!/Users/eax/repos/plan9port/bin/rc
 
 cd /scratch/rsc/plan9
 cvs up -dAP
 cd dist; ./mkfilelist >filelist
-cp filelist /home/eax/plan9/dist
-cd /home/eax/plan9/dist/debian
+cp filelist /Users/eax/repos/plan9port/dist
+cd /Users/eax/repos/plan9port/dist/debian
 
 rm -rf dists pool
 mkdir -p dists pool

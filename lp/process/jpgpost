@@ -1,4 +1,4 @@
-#!/home/eax/plan9/bin/rc
+#!/Users/eax/repos/plan9port/bin/rc
 # convert JPG to PostScript
 if (! ~ $DEBUG '') flag x +
 PATCH='%%Patch from lp'

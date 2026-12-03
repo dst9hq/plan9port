@@ -1,7 +1,5 @@
 <$PLAN9/src/mkhdr
 
-<../config
-
 LIB=libcom.a
 OFILES=bbox.$O\
 	glob.$O\
@@ -19,5 +17,3 @@ HFILES=comments.h\
 	rune.h\
 
 <$PLAN9/src/mklib
-
-CFLAGS=-c -D$SYSTEM 

@@ -1,4 +1,4 @@
-#!/home/eax/plan9/bin/rc
+#!/Users/eax/repos/plan9port/bin/rc
 
 nl='
 '
@@ -55,11 +55,11 @@ for(i)@{
 		dir=$1
 		sub("/[^/]+$", "/", dir)
 		if(dir != lastdir){
-			printf("mkdir -p ''%s''\n", pkg "/home/eax/plan9/" dir);
+			printf("mkdir -p ''%s''\n", pkg "/Users/eax/repos/plan9port/" dir);
 			lastdir = dir
 		}
 		if($1 !~ /\/$/)
-			printf("cp ''%s'' ''%s''\n", plan9 "/" $1, pkg "/home/eax/plan9/" $1)
+			printf("cp ''%s'' ''%s''\n", plan9 "/" $1, pkg "/Users/eax/repos/plan9port/" $1)
 	}' $TREE9/dist/filelist | rc
 	size=`{du -sk $i | awk '{print $1}'}
 	{

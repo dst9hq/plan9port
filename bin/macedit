@@ -1,6 +1,6 @@
 #!/bin/bash
 
-PLAN9=${PLAN9:-/home/eax/plan9}
+PLAN9=${PLAN9:-/Users/eax/repos/plan9port}
 bin=$PLAN9/bin
 
 file=$1

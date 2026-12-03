@@ -1,4 +1,4 @@
-#!/home/eax/plan9/bin/rc
+#!/Users/eax/repos/plan9port/bin/rc
 
 if(! ~ $#* 2){
 	echo 'usage: mount addr mtpt' >[1=2]

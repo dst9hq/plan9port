@@ -1,5 +1,5 @@
 .\" 10/22/92 activate next line before installing
-.pi /home/eax/plan9/bin/auxpm
+.pi /Users/eax/repos/plan9port/bin/auxpm
 .
 .		\" IZ - initialization
 .de IZ
@@ -963,4 +963,4 @@ Naperville, Illinois 60540
 ..
 .IZ
 .rm IZ
-.so /home/eax/plan9/tmac/tmac.srefs
+.so /Users/eax/repos/plan9port/tmac/tmac.srefs
